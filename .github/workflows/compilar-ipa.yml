@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ipa:
     runs-on: macos-latest
@@ -39,3 +42,18 @@ jobs:
           name: LectorDePiel-ipa
           path: LectorDePiel.ipa
           retention-days: 30
+
+      - name: Revisar la app compilada
+        run: |
+          /usr/libexec/PlistBuddy -c Print Payload/LectorDePiel.app/Info.plist | head -40
+          ls Payload/LectorDePiel.app
+          ls -R Payload/LectorDePiel.app/www | head -40
+
+      - name: Publicar el .ipa en Releases (descarga directa)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ipa-${{ github.run_number }}" LectorDePiel.ipa \
+            --title "Lector de Piel para iPhone (compilación ${{ github.run_number }})" \
+            --notes "Descarga LectorDePiel.ipa e instálalo con Sideloadly usando tu Apple ID." \
+            --latest
