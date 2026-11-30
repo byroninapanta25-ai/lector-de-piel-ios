@@ -1,0 +1,44 @@
+name: LectorDePiel
+options:
+  bundleIdPrefix: ec.lectorpiel
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  LectorDePiel:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Lector de Piel
+        CFBundleShortVersionString: "2.7"
+        CFBundleVersion: "34"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Lector de Piel usa la cámara para analizar tu piel. Las fotos no salen de tu teléfono.
+        NSPhotoLibraryUsageDescription: Para elegir una foto de tu rostro y analizarla.
+        NSPhotoLibraryAddUsageDescription: Para guardar tu reporte en Fotos.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ec.lectorpiel.app
+        PRODUCT_NAME: LectorDePiel
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_BITCODE: "NO"

@@ -1,0 +1,549 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lector de Piel</title>
+<meta name="theme-color" content="#b83d65"><meta name="description" content="Análisis dermocosmético de la piel con inteligencia artificial, 100% en tu dispositivo.">
+<link rel="icon" href="iconos/icon-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lector de Piel"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="app.css"></head><body>
+<header class="top"><div class="in">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="brandG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2b1623"/>
+          <stop offset=".52" stop-color="#6b2546"/>
+          <stop offset="1" stop-color="#c8466f"/>
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="12" fill="url(#brandG)"/>
+      <path d="M10 14v-3a2 2 0 0 1 2-2h3M25 9h3a2 2 0 0 1 2 2v3M30 26v3a2 2 0 0 1-2 2h-3M15 31h-3a2 2 0 0 1-2-2v-3" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="20" cy="20" rx="7.5" ry="9.8" fill="none" stroke="#fff" stroke-width="1.9"/>
+      <circle cx="17.2" cy="18.6" r="1.2" fill="#fff"/>
+      <circle cx="22.8" cy="18.6" r="1.2" fill="#fff"/>
+      <path d="M17.5 23.5c1.4 1.1 3.6 1.1 5 0" fill="none" stroke="#efa375" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div><b>Lector de Piel</b><span>Análisis dermocosmético con IA</span></div>
+  </div>
+  <nav class="nav" aria-label="Secciones">
+    <button type="button" class="on" data-view="main">Analizar</button>
+    <button type="button" data-view="hist">Historial</button>
+    <button type="button" data-view="rep">Reporte</button>
+    <button type="button" data-view="prod">Ingredientes</button>
+  </nav>
+  <div class="top-tools">
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button type="button" class="vozbtn" id="vozBtn" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg>
+      <span id="vozLbl">Voz</span>
+    </button>
+    <button type="button" class="profile" id="profileBtn" aria-label="Cambiar de perfil">
+      <span class="av" id="profileAv">Y</span>
+      <span id="profileName">Yo</span>
+    </button>
+    <div id="status" class="status busy"><span class="dot"></span><span id="statusText">Preparando…</span></div>
+  </div>
+</div></header>
+
+<nav class="tabbar" aria-label="Secciones">
+  <button type="button" class="on" data-view="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><ellipse cx="12" cy="12" rx="4" ry="5"/></svg><span>Analizar</span></button>
+  <button type="button" data-view="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Historial</span></button>
+  <button type="button" data-view="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reporte</span></button>
+  <button type="button" data-view="prod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v4l-4 9a3 3 0 0 0 3 4h6a3 3 0 0 0 3-4l-4-9V3"/><path d="M8 14h8"/></svg><span>Activos</span></button>
+</nav>
+
+<main class="wrap" id="viewMain">
+  <ol class="stepper" id="stepper">
+    <li class="now">1. Captura</li><li>2. Análisis</li><li>3. Evaluación</li><li>4. Rutina</li>
+  </ol>
+
+  <!-- PASO 1 -->
+  <section class="card" id="step1">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Escaneo facial de precisión</div>
+        <h2>Captura guiada de tu rostro</h2>
+        <p class="muted" style="margin-top:4px;max-width:64ch">Ubicamos 478 puntos faciales, validamos iluminación, ángulo y nitidez en tiempo real, y promediamos 8 tomas seguidas para máxima estabilidad.</p>
+      </div>
+      <span class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100% local · sin subir fotos</span>
+    </div>
+    <div class="load" id="load">
+      <div class="lbl"><span id="loadText">Preparando el analizador…</span><b id="loadPct">0 %</b></div>
+      <div class="track"><i id="loadBar"></i></div>
+    </div>
+    <div class="capture">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="stage" id="stage">
+          <video id="video" class="mirror" playsinline muted hidden></video>
+          <canvas class="shot" id="shot" hidden></canvas>
+          <canvas class="ov mirror" id="overlay" hidden></canvas>
+          <div class="hint" id="hint" hidden aria-live="polite"></div>
+          <div class="burst" id="burst" hidden><div style="display:flex;justify-content:space-between"><span id="burstText">Tomando fotos…</span><span id="burstN" class="mono">0/8</span></div><div class="bar"><i id="burstBar"></i></div></div>
+          <div class="placeholder" id="placeholder">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 22v-8a4 4 0 0 1 4-4h8M42 10h8a4 4 0 0 1 4 4v8M54 42v8a4 4 0 0 1-4 4h-8M22 54h-8a4 4 0 0 1-4-4v-8"/><ellipse cx="32" cy="32" rx="11.5" ry="14.5"/></svg>
+            <p>Activa la cámara con luz natural de frente. Cuando los 7 controles estén en verde, la ráfaga inicia automáticamente.</p>
+          </div>
+        </div>
+        <div class="actions" id="camActions">
+          <button class="btn big" id="btnCam" type="button">Activar cámara</button>
+          <button class="btn ghost" id="btnShoot" type="button" hidden>Capturar ahora</button>
+          <button class="btn ghost mobile-only" id="btnPhone" type="button">Foto con el celular</button>
+          <button class="btn ghost" id="btnUpload" type="button">Subir una foto</button>
+          <input id="file" type="file" accept="image/*" hidden>
+          <input id="filePhone" type="file" accept="image/*" capture="user" hidden>
+        </div>
+        <div class="notice" id="camNotice" hidden><b>No se pudo abrir la cámara</b><span id="camNoticeText"></span></div>
+        <div class="notice" id="photoError" hidden><b>Revisemos la foto</b><span id="photoErrorText"></span></div>
+      </div>
+      <aside class="checks" aria-label="Control de calidad en vivo">
+        <h3>Control de calidad en vivo</h3>
+        <div class="chk" id="c-face"><div class="ic">1</div><div><b>Rostro detectado</b><span>Malla de 478 puntos</span></div><div class="v"></div></div>
+        <div class="chk" id="c-pos"><div class="ic">2</div><div><b>Centrado</b><span>Dentro de la guía oval</span></div><div class="v"></div></div>
+        <div class="chk" id="c-dist"><div class="ic">3</div><div><b>Distancia óptima</b><span>Escala facial adecuada</span></div><div class="v"></div></div>
+        <div class="chk" id="c-pose"><div class="ic">4</div><div><b>Postura frontal</b><span>Sin giro ni inclinación</span></div><div class="v"></div></div>
+        <div class="chk" id="c-light"><div class="ic">5</div><div><b>Exposición</b><span>Luz suficiente sin sobreexponer</span></div><div class="v"></div></div>
+        <div class="chk" id="c-even"><div class="ic">6</div><div><b>Iluminación uniforme</b><span>Balanceada en ambas mejillas</span></div><div class="v"></div></div>
+        <div class="chk" id="c-still"><div class="ic">7</div><div><b>Estabilidad y enfoque</b><span>Sin movimiento ni desenfoque</span></div><div class="v"></div></div>
+        <p class="tiny muted" style="margin-top:4px">Retira lentes y maquillaje, con la frente despejada. Para seguimiento real, repite en el mismo lugar e iluminación.</p>
+      </aside>
+    </div>
+    <div class="actions" style="border-top:1px solid var(--line);padding-top:14px">
+      <button class="btn link" id="btnExample" type="button">Ver análisis de demostración</button>
+      <span class="muted">·</span>
+      <button class="btn link" id="btnShare" type="button">Abrir en celular (QR)</button>
+    </div>
+    <div class="qrbox" id="qrPanel" hidden><div id="qr"></div><p class="small muted" id="qrText"></p></div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="dash" id="step2" hidden>
+    <div class="dashhead">
+      <div>
+        <div class="eyebrow">Diagnóstico óptico CIELAB</div>
+        <h1>Análisis inteligente</h1>
+        <p class="muted" id="analysisSub">Medimos cinco zonas anatómicas y calculamos la mediana robusta de cada parámetro.</p>
+      </div>
+      <span class="example" id="example2" hidden>MODO DEMOSTRACIÓN</span>
+      <div class="dashacts">
+        <button class="btn ghost glassbtn" type="button" data-restart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/></svg>Repetir captura</button>
+        <button class="btn" id="toQuestions" type="button">Continuar a evaluación<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="dashgrid">
+      <div class="facepanel">
+        <div class="facetop">
+          <div class="mapinfo" id="mapInfo"></div>
+          <label class="mapsel"><span class="sr">Qué resaltar</span><select id="mapMetric" aria-label="Qué resaltar en el rostro"><option value="brillo">Brillo / grasa</option><option value="rojez">Rojez</option><option value="textura">Poros y textura</option><option value="manchas">Tono irregular</option></select></label>
+        </div>
+        <div class="facestage">
+          <div class="tools" role="group" aria-label="Capas de visualización">
+            <button type="button" class="tool on" data-layer="mapa" title="Mapa de zonas" aria-label="Mapa de zonas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Mapa</span></button>
+            <button type="button" class="tool" data-layer="detalle" title="Detección píxel a píxel" aria-label="Detección píxel a píxel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Detalle</span></button>
+            <button type="button" class="tool" data-layer="zonas" title="Zonas medidas" aria-label="Zonas medidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/></svg><span>Zonas</span></button>
+            <button type="button" class="tool" data-layer="ojeras" title="Contorno de ojos" aria-label="Contorno de ojos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span>Ojos</span></button>
+            <button type="button" class="tool" data-layer="puntos" title="Malla de 478 puntos" aria-label="Malla de 478 puntos"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="6" cy="7" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="7" r="1.6"/><circle cx="7" cy="13" r="1.6"/><circle cx="17" cy="13" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg><span>Puntos</span></button>
+          </div>
+          <canvas id="view" width="520" height="640" aria-label="Tu rostro con las zonas analizadas"></canvas>
+        </div>
+        <p class="tiny muted facehint" id="photoHint"></p>
+      </div>
+
+      <div class="hero">
+        <div class="herohead">
+          <div><h3 id="scoreText">–</h3><p class="small" id="scoreSub"></p></div>
+          <div class="heroicons">
+            <button type="button" class="listen" data-say="result" aria-label="Escuchar el resultado" title="Escuchar el resultado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+            <span class="infodot" title="Índice ponderado 0–100 a partir de las 5 métricas ópticas del rostro">i</span>
+          </div>
+        </div>
+        <div id="scoreRing" class="gaugebox"></div>
+        <div class="herostats">
+          <div><span>Calidad óptica</span><b id="kQuality">–</b></div>
+          <div><span>Tomas</span><b id="kFrames">–</b></div>
+          <div><span>Estabilidad</span><b id="kStable">–</b></div>
+        </div>
+        <div class="herotxt">
+          <b>Resumen cuantitativo</b>
+          <p class="small" id="heroAnalysis"></p>
+          <b>Prioridad de cuidado</b>
+          <p class="small" id="heroCare"></p>
+        </div>
+        <div class="tone" id="toneBox"></div>
+        <div class="herobtns">
+          <button type="button" class="herobtn" data-next="q"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>Armar mi rutina personalizada<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="herobtn" data-goto="hist"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Ver mi evolución<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="sidecol">
+        <div class="glass skincard">
+          <div class="cardhead"><h3>Perfil cutáneo</h3><span class="infodot soft" title="Escala 0–100: más alto indica mejor estado. Hidratación preliminar se afina al completar las preguntas.">i</span></div>
+          <div id="radar2"></div>
+          <div class="ilist" id="concerns"></div>
+        </div>
+        <div class="glass prodcard">
+          <div class="cardhead"><h3>Activos sugeridos</h3><button type="button" class="btn link" data-view="prod">Ver guía</button></div>
+          <div class="plist" id="recoList"></div>
+        </div>
+      </div>
+    </div>
+    <details class="glass zonedet">
+      <summary>Ver desglose numérico por zona anatómica</summary>
+      <div class="tablebox"><table>
+        <thead><tr><th>Zona</th><th>Brillo</th><th>Rojez</th><th>Textura</th><th>Manchas</th><th>Píxeles</th></tr></thead>
+        <tbody id="zoneRows"></tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Escala 0–100 (mayor valor = mayor presencia del rasgo). El ± indica la dispersión entre las 8 tomas de la ráfaga.</p>
+    </details>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="card" id="step3" hidden>
+    <div>
+      <div class="eyebrow">Evaluación clínica subjetiva</div>
+      <h2>Ocho preguntas rápidas</h2>
+      <p class="muted" style="margin-top:4px">La combinación de tu percepción diaria y las métricas ópticas permite clasificar tu biotipo cutáneo y adaptar los activos de forma segura.</p>
+      <p class="info small" id="prefillNote" hidden style="margin-top:10px">Preseleccionamos las respuestas de tu último análisis. Actualiza lo que haya cambiado.</p>
+    </div>
+    <form class="qs" id="quiz">
+      <fieldset><legend><span class="qnum">01</span>Dos horas después de lavarte el rostro, tu piel se siente…</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="tirante"><span>Tirante o áspera</span></label>
+          <label class="opt"><input type="radio" name="q1" value="comoda"><span>Cómoda y equilibrada</span></label>
+          <label class="opt"><input type="radio" name="q1" value="zonaT"><span>Con brillo en frente y nariz</span></label>
+          <label class="opt"><input type="radio" name="q1" value="todo"><span>Con brillo en todo el rostro</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">02</span>¿Te arde o se enrojece con productos nuevos?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="nunca"><span>Casi nunca</span></label>
+          <label class="opt"><input type="radio" name="q2" value="aveces"><span>A veces</span></label>
+          <label class="opt"><input type="radio" name="q2" value="frecuente"><span>Con frecuencia</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">03</span>¿Cuánto tiempo pasas al sol en un día normal?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="poco"><span>Menos de 1 hora</span></label>
+          <label class="opt"><input type="radio" name="q3" value="medio"><span>De 1 a 3 horas</span></label>
+          <label class="opt"><input type="radio" name="q3" value="mucho"><span>Más de 3 horas</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">04</span>¿En qué rango de edad estás?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="menor"><span>Menos de 16 años</span></label>
+          <label class="opt"><input type="radio" name="q4" value="joven"><span>16 a 25 años</span></label>
+          <label class="opt"><input type="radio" name="q4" value="adulto"><span>26 a 40 años</span></label>
+          <label class="opt"><input type="radio" name="q4" value="madura"><span>Más de 40 años</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">05</span>Mirándote al espejo, tus poros…</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="pocos"><span>Casi no se notan</span></label>
+          <label class="opt"><input type="radio" name="q5" value="nariz"><span>Se notan sobre todo en la nariz</span></label>
+          <label class="opt"><input type="radio" name="q5" value="todo"><span>Visibles en nariz, frente y mejillas</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">06</span>¿Te salen granitos o espinillas?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="nunca"><span>Casi nunca</span></label>
+          <label class="opt"><input type="radio" name="q6" value="aveces"><span>A veces (estrés o ciclo hormonal)</span></label>
+          <label class="opt"><input type="radio" name="q6" value="frecuente"><span>Seguido, casi todas las semanas</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">07</span>¿Se te descama o sientes áspera la piel en algunas zonas?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="nunca"><span>Casi nunca</span></label>
+          <label class="opt"><input type="radio" name="q7" value="aveces"><span>A veces, sobre todo en mejillas</span></label>
+          <label class="opt"><input type="radio" name="q7" value="seguido"><span>Con frecuencia</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">08</span>¿Usas protector solar actualmente?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="diario"><span>Todos los días</span></label>
+          <label class="opt"><input type="radio" name="q8" value="aveces"><span>A veces</span></label>
+          <label class="opt"><input type="radio" name="q8" value="nunca"><span>Casi nunca</span></label>
+        </div></fieldset>
+      <fieldset><legend><span class="qnum">Seguridad</span>Precauciones especiales (opcional)</legend>
+        <p class="small muted" style="margin-top:4px">Marca si aplica para filtrar automáticamente activos contraindicados (como retinol o ácidos exfoliantes).</p>
+        <div class="safety-grid">
+          <label class="safe-opt"><input type="checkbox" id="safePreg"><span><b>Embarazo o lactancia</b><small>Evita retinol y ácidos exfoliantes fuertes; prioriza ácido azelaico, niacinamida, ceramidas y filtros minerales.</small></span></label>
+          <label class="safe-opt"><input type="checkbox" id="safeMed"><span><b>Tratamiento dermatológico activo</b><small>Si usas isotretinoína, tretinoína, adapaleno o peelings médicos, la rutina se limita a limpiar, reparar barrera y proteger.</small></span></label>
+          <label class="safe-opt"><input type="checkbox" id="safeDerm"><span><b>Rosácea o dermatitis diagnosticada</b><small>Activa el protocolo calmante sin fragancias ni exfoliantes irritantes.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend><span class="qnum">UV</span>Tu ubicación para el índice solar de hoy</legend>
+        <div class="loc">
+          <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div style="min-width:0">
+            <b id="locTitle">Ubicación sin detectar</b>
+            <p class="small muted" id="locText">Pulsa “Detectar mi ubicación” o elige tu ciudad para ajustar la recomendación de protección solar.</p>
+            <div class="cityrow">
+              <button class="btn soft" id="btnGeo" type="button">Detectar mi ubicación</button>
+              <select id="city" aria-label="Ciudad"></select>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn big" id="toResult" type="submit" disabled>Generar mi rutina</button>
+        <span class="small muted" id="quizLeft">Faltan 8 respuestas</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="card" id="step4" hidden>
+    <span class="example" id="example4" hidden>RESULTADO DE DEMOSTRACIÓN</span>
+    <div class="typebox">
+      <div id="resRing"></div>
+      <div>
+        <div class="eyebrow">Biotipo cutáneo estimado
+          <button type="button" class="listen inline" data-say="routine" aria-label="Escuchar mi rutina" title="Escuchar mi rutina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+        </div>
+        <div class="type"><strong id="skinType">–</strong><span id="tags" style="display:flex;flex-wrap:wrap;gap:6px"></span></div>
+        <p class="muted" id="typeNote"></p>
+      </div>
+    </div>
+
+    <div class="safety-banner" id="safetyBanner" hidden>
+      <b id="safetyTitle">Protocolo adaptado por seguridad cosmética</b>
+      <span id="safetyText"></span>
+    </div>
+
+    <div class="softcard" id="res6"></div>
+
+    <div>
+      <div class="head" style="margin-bottom:10px">
+        <h3>Comparativa de métodos</h3>
+        <button type="button" class="btn link" data-view="lab">¿Cómo funciona la IA?</button>
+      </div>
+      <div class="sources" id="sources"></div>
+    </div>
+
+    <div id="compare"></div>
+
+    <div>
+      <h3 style="margin-bottom:6px">Prioridades de tu protocolo</h3>
+      <p id="focus" class="muted"></p>
+    </div>
+
+    <div class="uv" id="uvCard">
+      <div class="num" id="uvNum">–</div>
+      <div>
+        <h3 id="uvTitle">Índice UV de hoy</h3>
+        <p class="small muted" id="uvText">Consultando el índice UV…</p>
+        <div class="uvscale" aria-hidden="true"><span style="border-color:#1f8a5f">0–2 Bajo</span><span style="border-color:#d4a017">3–5 Moderado</span><span style="border-color:#e46c0a">6–7 Alto</span><span style="border-color:#c4231c">8–10 Muy alto</span><span style="border-color:#7a3ea1">11+ Extremo</span></div>
+      </div>
+    </div>
+
+    <div class="routine">
+      <div class="routine-col">
+        <div class="routine-hd">
+          <span class="routine-ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+          <div><h3>Rutina de mañana</h3><span class="tiny muted">Protección, antioxidantes e hidratación</span></div>
+        </div>
+        <ol class="steps" id="am"></ol>
+      </div>
+      <div class="routine-col">
+        <div class="routine-hd">
+          <span class="routine-ic pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+          <div><h3>Rutina de noche</h3><span class="tiny muted">Limpieza, renovación y reparación de barrera</span></div>
+        </div>
+        <ol class="steps" id="pm"></ol>
+      </div>
+    </div>
+    <p class="small muted">Busca estos principios activos en la etiqueta; no necesitas marcas costosas. Evalúa cambios reales después de 4 a 6 semanas de uso constante.</p>
+
+    <div class="head"><h3>Tu evolución</h3><span class="small muted" id="histCount"></span></div>
+    <div id="evo"></div>
+
+    <div class="alert">
+      <h3>Cuándo consultar a un dermatólogo</h3>
+      <p>Ante un lunar que cambia de forma, color o tamaño; lesiones que no cicatrizan o sangran; acné con nódulos dolorosos o cicatrices; enrojecimiento persistente con ardor; o reacciones intensas a un cosmético. Lector de Piel no diagnostica enfermedades cutáneas.</p>
+    </div>
+
+    <details id="valBox" hidden>
+      <summary><b>Modo Feria:</b> registrar evaluación del especialista para este voluntario</summary>
+      <div class="val">
+        <p class="small muted">Un dermatólogo o cosmetólogo evalúa el tipo de piel a ciegas (sin ver el resultado de la app). Cada registro alimenta la matriz de confusión y el ajuste fino de la red neuronal en Laboratorio IA.</p>
+        <div class="row2">
+          <input type="text" id="valCode" placeholder="Código del voluntario (ej. V01)" aria-label="Código del voluntario">
+          <select id="valExpert" aria-label="Tipo de piel según el experto">
+            <option value="">Tipo de piel según el especialista…</option>
+            <option>Seca</option><option>Normal</option><option>Mixta</option><option>Grasa</option>
+          </select>
+        </div>
+        <label class="toggle"><input type="checkbox" id="valPhoto" checked> Guardar también recorte facial 224×224 para Google Colab (solo con consentimiento)</label>
+        <div class="actions"><button class="btn" id="valSave" type="button">Guardar evaluación</button></div>
+        <p class="small muted" id="valMsg"></p>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button class="btn" type="button" data-restart>Nuevo análisis</button>
+      <button class="btn ghost" type="button" id="backAnalysis">Volver al tablero óptico</button>
+      <button class="btn soft" type="button" data-goto="rep">Abrir reporte imprimible</button>
+    </div>
+
+    <details>
+      <summary>Metodología técnica</summary>
+      <ol class="how">
+        <li><b>Malla facial 3D.</b> MediaPipe Face Landmarker rastrea 478 puntos clave y calcula la orientación tridimensional de la cabeza.</li>
+        <li><b>Control de calidad en vivo.</b> La ráfaga solo inicia cuando el rostro está centrado, frontal, nítido y con exposición uniforme.</li>
+        <li><b>Normalización fotométrica.</b> Cada toma se alinea a escala fija, corrige dominante de color descartando fondos saturados y compensa ganancia por fototipo para evitar sesgos de ruido.</li>
+        <li><b>Segmentación anatómica.</b> Se analizan frente, nariz, mejillas, mentón y contorno ocular excluyendo cabello, cejas, sombras y lentes.</li>
+        <li><b>Métricas CIELAB.</b> Reflejos especulares (brillo), componente <i>a*</i> relativo (rojez), pasa-banda espacial (textura/poros) y contraste local (manchas y ojeras).</li>
+        <li><b>Fusión robusta.</b> Se toma la mediana de 8 capturas y se integra con tus respuestas mediante una red neuronal de 28 entradas depuradas.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<!-- HISTORIAL -->
+<main class="wrap" id="viewHist" hidden>
+  <section class="card">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Seguimiento longitudinal</div>
+        <h2 id="histTitle">Historial</h2>
+        <p class="muted" style="margin-top:4px">Todos los análisis se almacenan localmente en tu dispositivo, separados por perfil. Toca tu nombre arriba para cambiar o añadir perfiles.</p>
+      </div>
+      <button type="button" class="btn soft" data-goto="rep">Ver reporte completo</button>
+    </div>
+    <div id="histVerdict"></div>
+    <div class="histgrid">
+      <div class="softcard"><div class="head"><h3>Evolución temporal</h3><span class="tiny muted">escala 0–100 · más alto es mejor</span></div><div class="chips" id="histKeys"></div><div id="histChart"></div></div>
+      <div class="softcard"><h3>Comparativa inicial vs. actual</h3><div id="histRadar"></div></div>
+    </div>
+    <h3>Registros guardados</h3>
+    <div class="hlist" id="histList"></div>
+  </section>
+  <section class="card">
+    <h3>Copia de seguridad y portabilidad</h3>
+    <p class="small muted">Exporta todos los perfiles e historiales en un archivo JSON para respaldarlos o transferirlos entre computadora y celular.</p>
+    <div class="actions"><button class="btn ghost" id="btnBackup" type="button">Descargar copia</button><button class="btn ghost" id="btnRestore" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+    <p class="small muted" id="dbMsg"></p>
+    <p class="tiny muted" id="dbInfo"></p>
+  </section>
+</main>
+
+<!-- REPORTE -->
+<main class="wrap" id="viewRep" hidden>
+  <section class="card" id="repDoc">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Informe dermocosmético</div>
+        <h2>Reporte de piel · <span id="repName"></span></h2>
+        <p class="muted" style="margin-top:4px">Resumen clínico-cosmético de tu estado actual y progreso respecto al primer análisis.</p>
+      </div>
+    </div>
+    <div id="repBody"></div>
+    <div class="actions" id="repActions"><button type="button" class="btn" id="btnPrint">Imprimir o guardar PDF</button><button type="button" class="btn ghost" id="btnRepDl">Descargar reporte HTML</button></div>
+    <p class="small muted" id="repMsg"></p>
+  </section>
+</main>
+
+<!-- INGREDIENTES -->
+<main class="wrap" id="viewProd" hidden>
+  <section class="card">
+    <div>
+      <div class="eyebrow">Vademécum cosmético</div>
+      <h2>Guía de principios activos</h2>
+      <p class="muted" style="margin-top:4px">Función, concentraciones habituales, modo de aplicación, compatibilidades y precauciones en embarazo.</p>
+    </div>
+    <input type="text" id="ingSearch" placeholder="Buscar ingrediente o necesidad (ej. retinol, manchas, embarazo, rosácea)" aria-label="Buscar ingrediente">
+    <div class="chips" id="ingTags"></div>
+    <div class="ings" id="ingList"></div>
+  </section>
+</main>
+
+<!-- LABORATORIO IA -->
+<main class="wrap" id="viewLab" hidden>
+  <section class="card">
+    <div class="head">
+      <div>
+        <button type="button" class="btn link back" data-view="main">← Volver al análisis</button>
+        <div class="eyebrow" style="margin-top:6px">Arquitectura de Inteligencia Artificial</div>
+        <h2>¿Cómo decide la red neuronal?</h2>
+        <p class="muted" style="margin-top:4px">Lector de Piel integra una red neuronal multicapa (28 entradas depuradas → capa oculta → 4 biotipos) ejecutada 100% en tu navegador con TensorFlow.js.</p>
+      </div>
+      <span class="pill" id="netPill">–</span>
+    </div>
+    <svg class="netsvg" id="netSvg" viewBox="0 0 740 310" role="img" aria-label="Diagrama de la red neuronal"></svg>
+    <p class="small muted">A la izquierda entran las 12 métricas ópticas clave (brillo y textura de las 5 zonas, contraste zona T/U y brillo medio) y tus respuestas clínicas. Las líneas <b>rosa</b> suman peso y las <b>ámbar</b> restan; a mayor grosor, mayor influencia.</p>
+    <label class="toggle"><input type="checkbox" id="netUse" checked> Usar la red neuronal para determinar el tipo de piel final</label>
+    <div id="trainResult"></div>
+    <div id="trainChart"></div>
+
+    <div class="fair-bar">
+      <div>
+        <b>Modo Feria y Validación Científica</b>
+        <p class="small muted">Habilita el registro de evaluaciones de especialistas, matriz de confusión, ajuste fino con voluntarios, exportación a Google Colab y prueba de repetibilidad.</p>
+      </div>
+      <button type="button" class="btn ghost" id="fairModeBtn" aria-pressed="false">Activar modo feria</button>
+    </div>
+  </section>
+
+  <section class="card" id="fairPanel" hidden>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Investigación y validación clínica</div>
+        <h2>Panel de feria de ciencias</h2>
+        <p class="muted">Compara la app frente a evaluaciones a ciegas de especialistas y afina el modelo con datos reales.</p>
+      </div>
+    </div>
+    <div class="lab">
+      <section class="card flat wide">
+        <h3>Ajuste fino de la red con voluntarios</h3>
+        <ol class="how">
+          <li><b>Realiza el análisis</b> del voluntario con la cámara guiada.</li>
+          <li>En el Paso 4, abre <b>“Modo Feria: registrar evaluación del especialista”</b> y guarda la etiqueta real.</li>
+          <li>Con 8 o más voluntarios de al menos 2 tipos de piel, pulsa <b>“Afinar red con voluntarios”</b> para evaluar con validación cruzada y guardar el modelo entrenado en tu navegador.</li>
+        </ol>
+        <div class="stats" id="dataStats"></div>
+        <label class="toggle"><input type="checkbox" id="netAnswers" checked> Incluir respuestas del cuestionario en la red neuronal</label>
+        <div class="actions">
+          <button class="btn" id="btnTrain" type="button">Afinar red con voluntarios</button>
+          <button class="btn ghost" id="factoryBtn" type="button" hidden>Restaurar red de fábrica</button>
+        </div>
+        <p class="small muted" id="trainMsg">Necesitas al menos 8 voluntarios evaluados, de al menos 2 tipos de piel.</p>
+      </section>
+      <section class="card flat">
+        <h3>Acierto frente al especialista</h3>
+        <div id="valStats"><p class="small muted">Aún no hay evaluaciones guardadas.</p></div>
+        <div class="actions">
+          <button class="btn ghost" id="valCsv" type="button">Descargar CSV (Excel)</button>
+          <button class="btn link" id="valClear" type="button">Borrar validación</button>
+        </div>
+        <p class="small muted" id="labMsg"></p>
+      </section>
+      <section class="card flat">
+        <h3>Red convolucional de imágenes (Google Colab)</h3>
+        <p class="small muted">Exporta los recortes faciales ordenados por clase (<code>fotos.zip</code>), entrena MobileNetV3 en el cuaderno de Colab incluido y carga aquí el modelo exportado.</p>
+        <div class="actions">
+          <button class="btn ghost" id="btnZip" type="button">Descargar fotos.zip</button>
+          <button class="btn ghost" id="btnCnn" type="button">Cargar modelo TF.js</button>
+          <input type="file" id="cnnFiles" multiple accept=".json,.bin,.txt" hidden>
+        </div>
+        <p class="small muted" id="cnnMsg">Selecciona juntos model.json, los archivos .bin y clases.txt.</p>
+      </section>
+      <section class="card flat wide">
+        <h3>Prueba de repetibilidad (estabilidad del sensor)</h3>
+        <p class="small muted">Analiza a la misma persona 3 veces seguidas bajo las mismas condiciones. Una variación menor a 8 puntos confirma una medición reproducible.</p>
+        <div id="repeat"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="profileDlg" aria-label="Perfiles">
+  <div class="dlg">
+    <div class="head"><h3>¿Quién se va a analizar?</h3><button type="button" class="btn link" id="profileClose">Cerrar</button></div>
+    <div id="profileList" class="plist"></div>
+    <form id="profileForm" class="cityrow"><input type="text" id="profileNew" placeholder="Nombre o código (ej. Ana, V07)" aria-label="Nuevo perfil" maxlength="40" style="flex:1 1 180px"><button class="btn" type="submit">Agregar</button></form>
+    <p class="tiny muted">Cada perfil mantiene su historial e informes independientes en este dispositivo.</p>
+  </div>
+</dialog>
+
+<footer>
+  <div><button type="button" class="btn link" data-view="lab" style="padding:0">¿Cómo funciona la inteligencia artificial?</button> · <span class="mono">Lector de Piel v2.6</span></div>
+  <div>Prototipo de análisis dermocosmético educativo. No constituye un dispositivo médico ni sustituye la consulta dermatológica profesional.</div>
+</footer>
+
+<script src="libs/mediapipe.js"></script>
+<script src="libs/tf.min.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
